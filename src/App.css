@@ -1,0 +1,150 @@
+/* 🎨 Paleta general del CSS */
+:root {
+  --color-primario: #009688;
+  --color-secundario: #00695c;
+  --color-fondo: #f8f9fa;
+  --color-texto: #333;
+  --sombra-suave: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --transicion: all 0.3s ease-in-out;
+}
+
+/* Global */
+body {
+  background-color: var(--color-fondo);
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  color: var(--color-texto);
+}
+
+/* Navbar mejorada con Bootstrap y del estilos custom */
+.navbar {
+  background: linear-gradient(90deg, var(--color-primario), var(--color-secundario));
+  box-shadow: var(--sombra-suave);
+  padding: 1rem 2rem !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-logo h2 {
+  color: white;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0;
+  cursor: pointer;
+  transition: var(--transicion);
+}
+
+.navbar-logo h2:hover {
+  transform: scale(1.05);
+}
+
+/* Links de navegación */
+.navbar-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.navbar-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transicion);
+  position: relative;
+}
+
+.navbar-links a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background: white;
+  transition: var(--transicion);
+}
+
+.navbar-links a:hover {
+  color: #d1f0eb;
+}
+
+.navbar-links a:hover::after {
+  width: 100%;
+}
+
+/* Carrito con contador */
+.cart-widget {
+  background: white;
+  color: var(--color-primario);
+  border-radius: 50px;
+  margin: 10px;
+  padding: 8px 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--sombra-suave);
+  cursor: pointer;
+  transition: var(--transicion);
+}
+
+.cart-widget:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.cart-count {
+  background: var(--color-primario);
+  color: white;
+  font-size: 0.8rem;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Contenedor de items */
+.item-container {
+  text-align: center;
+  padding: 5rem 2rem;
+  background: linear-gradient(to bottom, #ffffff, #e0f2f1);
+  min-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.item-container h2 {
+  font-size: 2.2rem;
+  color: var(--color-secundario);
+  margin-bottom: 1rem;
+  animation: fadeInDown 1s ease;
+}
+
+.item-container p {
+  color: #555;
+  font-size: 1.1rem;
+  max-width: 600px;
+}
+
+/* Animaciones */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
